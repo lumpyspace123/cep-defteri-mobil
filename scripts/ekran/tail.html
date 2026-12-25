@@ -1,0 +1,23 @@
+<script>
+(function () {
+  const s = new URLSearchParams(location.search).get('s');
+  const tab = (v) => document.querySelector(`.tab[data-view="${v}"]`).click();
+  // Uygulama son açık sekmeyi hatırlar; sekme seçmeyen görüntüler Harcamalar'dan başlar.
+  if (!['taksit', 'enf', 'erime'].includes(s)) tab('view-harcama');
+  if (s === 'hizli') {
+    document.getElementById('fab').click();
+    const f = document.getElementById('form-hizli');
+    f.tutar.value = '250';
+    f.not.value = 'Kahve ve simit';
+    document.activeElement.blur();
+  }
+  if (s === 'taksit') tab('view-taksit');
+  if (s === 'enf') tab('view-enf');
+  if (s === 'erime') tab('view-erime');
+  if (s === 'hatirlat') {
+    document.getElementById('btn-settings').click();
+    document.getElementById('hatirlat-box').scrollIntoView({ block: 'center' });
+  }
+  window.scrollTo(0, 0);
+})();
+</script>

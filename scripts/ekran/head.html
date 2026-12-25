@@ -1,0 +1,43 @@
+<style>
+*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }
+</style>
+<script>
+// Telefon uygulamasını taklit eder: bildirim izni verilmiş gibi davranır, hiçbir şey göndermez.
+window.Capacitor = { isNativePlatform: () => true, getPlatform: () => 'ios',
+  registerPlugin: () => new Proxy({}, { get: (_, m) => (m === 'then' ? undefined : async () => {
+    if (m === 'checkPermissions' || m === 'requestPermissions') return { display: 'granted' };
+    if (m === 'getPending') return { notifications: [] };
+    return { remove() {} };
+  }) }) };
+(function () {
+  const p = (n) => String(n).padStart(2, '0');
+  const now = new Date();
+  const day = (o) => { const t = new Date(now); t.setDate(t.getDate() + o); return `${t.getFullYear()}-${p(t.getMonth() + 1)}-${p(t.getDate())}`; };
+  const ym = (o) => { const t = new Date(now.getFullYear(), now.getMonth() + o, 1); return `${t.getFullYear()}-${p(t.getMonth() + 1)}`; };
+  const H = (o, tutar, kategori, not) => ({ id: 'h' + Math.random().toString(36).slice(2), tutar, kategori, not: not || '', tarih: day(o) });
+  const state = {
+    v: 1,
+    harcamalar: [
+      H(0, 185.5, 'Market'), H(0, 95, 'Yemek', 'Öğle yemeği'), H(0, 42, 'Ulaşım'),
+      H(-1, 1240.75, 'Market', 'Haftalık alışveriş'), H(-1, 60, 'Ulaşım'), H(-2, 380, 'Yemek', 'Akşam yemeği'),
+      H(-3, 2150, 'Fatura', 'Doğalgaz'), H(-5, 450, 'Eğlence', 'Sinema'), H(-6, 720, 'Giyim', 'Ayakkabı'),
+      H(-8, 310, 'Sağlık', 'Eczane'), H(-10, 980, 'Market'), H(-12, 640, 'Fatura', 'Elektrik'),
+    ],
+    taksitler: [
+      { id: 't1', ad: 'Buzdolabı', kart: 'Maaş kartı', total: 36000, count: 12, first: ym(0), gun: 15 },
+      { id: 't2', ad: 'Telefon', kart: 'Alışveriş kartı', total: 54000, count: 9, first: ym(-2), gun: 15 },
+      { id: 't3', ad: 'Kışlık mont', kart: 'Maaş kartı', total: 7500, count: 3, first: ym(0), gun: 5 },
+      { id: 't4', ad: 'Laptop', kart: 'Alışveriş kartı', total: 60000, count: 12, first: ym(1), gun: 28 },
+    ],
+    sepet: [
+      { id: 'k1', ad: 'Kira', aylik: 20000, fiyatlar: [{ ay: ym(0), fiyat: 20000 }, { ay: ym(-12), fiyat: 14000 }] },
+      { id: 'k2', ad: 'Ekmek', aylik: 600, fiyatlar: [{ ay: ym(0), fiyat: 15 }, { ay: ym(-12), fiyat: 12.5 }] },
+      { id: 'k3', ad: 'Benzin (litre)', aylik: 3000, fiyatlar: [{ ay: ym(0), fiyat: 58 }, { ay: ym(-6), fiyat: 52 }] },
+      { id: 'k4', ad: 'Kahve', aylik: 400, fiyatlar: [{ ay: ym(0), fiyat: 250 }, { ay: ym(-12), fiyat: 190 }] },
+    ],
+    butce: { tutar: 40000, taksitDahil: true },
+    sonKategori: 'Yemek', ipucuKapali: true, hatirlat: { taksit: true, gunluk: true },
+  };
+  localStorage.setItem('cepdefteri.v1', JSON.stringify(state));
+})();
+</script>

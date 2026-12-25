@@ -1,0 +1,26 @@
+{
+  "name": "cep-defteri-mobil",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cep Defteri'nin App Store ve Google Play paketleri. Uygulamanın kendisi cep-defteri deposunda; bu depo onu telefon uygulaması olarak sarar.",
+  "scripts": {
+    "www": "node scripts/copy-www.mjs",
+    "sync:android": "npm run www && npx cap sync android",
+    "sync:ios": "npm run www && npx cap sync ios",
+    "assets": "python scripts/make-assets.py"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/local-notifications": "^9.0.1",
+    "@capacitor/share": "^9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "puppeteer-core": "^26.3.0"
+  }
+}
